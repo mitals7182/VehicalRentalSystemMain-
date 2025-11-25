@@ -13,11 +13,11 @@ public class RentalSystem {
 
     public static void main(String[] args) {
         initializeVehicles();
-        menu();
+main();
     }
 
     // MAIN MENU
-    private static void menu() {
+    private static void main() {
         int choice;
         do {
             System.out.println("\n--- Vehicle Rental System ---");
@@ -41,7 +41,10 @@ public class RentalSystem {
         } while (choice != 5);
     }
 
- // INITIAL VEHICLES
+ 
+	
+
+	// INITIAL VEHICLES
     private static void initializeVehicles() {
         vehicles.add(new Car("0101", "BMW", 1000));
         vehicles.add(new Bike("0301", "HONDA", 500));
@@ -56,10 +59,9 @@ public class RentalSystem {
             v.displayVehicle();
         }
     }
-
-    // CUSTOMER REGISTRATION
     private static void customerRegistration() {
-        scanner.nextLine(); // consume leftover newline
+
+        scanner.nextLine(); // clear buffer
 
         System.out.print("Enter Customer ID: ");
         String id = scanner.nextLine();
@@ -76,15 +78,24 @@ public class RentalSystem {
         String name = scanner.nextLine();
 
         System.out.print("Enter Age: ");
-        String age = scanner.nextLine();
+        int age = Integer.parseInt(scanner.nextLine());
 
         System.out.print("Enter Contact: ");
         String contact = scanner.nextLine();
 
-        Customer obj = new Customer(id, name, contact, age);
-        customers.add(obj);
+        // Create customer object
+        Customer c = new Customer(name, id, contact, age);
+
+        // Add to list
+        customers.add(c);
 
         System.out.println("Customer registered successfully!");
+
+        // Show all customers
+        System.out.println("\nRegistered Customers:");
+        for (Customer cust : customers) {
+            cust.displayCustomer();
+        }
     }
 
     // VEHICLE BOOKING
@@ -136,7 +147,8 @@ public class RentalSystem {
  // FIND CUSTOMER BY ID
     private static Customer findCustomerById(String cid) {
         for (Customer c : customers) {
-            if (c.getCustomerId().equalsIgnoreCase(Cid)) {
+         
+			if (c.getCustomerId().equalsIgnoreCase(cid)) {
                 return c;
             }
         }

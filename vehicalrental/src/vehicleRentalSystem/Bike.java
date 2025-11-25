@@ -2,49 +2,47 @@ package vehicleRentalSystem;
 
 
 
-public abstract  class Bike extends Vehicle {
-	
+public class Bike extends Vehicle {
 
-		private String brand;
-		private String pricePerDay;
+    public Bike(String vehicleId, String brand, double dailyRate) {
+        super(vehicleId, brand, dailyRate);
+    }
 
-		public Bike(String vehicleId, String name, double dailyRate) {
-			super(vehicleId, name, dailyRate);
-		}
+    @Override
+    public double calculateRentalCost(int days) {
+        return getDailyRate() * days;
+    }
 
+    @Override
+    public void displayVehicle() {
+        System.out.println(
+            "Bike: " + getVehicleId() + 
+            " | " + getName() + 
+            " | Rs." + getDailyRate()
+        );
+    }
 
+	@Override
+	public void rent(int days) {
+		// TODO Auto-generated method stub
+		
+	}
 
-		@Override
-		public double calculateRentalCost(int days) {
-			// TODO Auto-generated method stub
-			return getDailyRate() * days ; 
-		}
-		@Override
-		public void rent(int days) {
-			// TODO Auto-generated method stub
-			
-		}
+	@Override
+	public void returnvehicle() {
+		// TODO Auto-generated method stub
+		
+	}
 
+	@Override
+	public void showRecord() {
+		// TODO Auto-generated method stub
+		
+	}
 
-
-		@Override
-		public void returnVehicle() {
-			// TODO Auto-generated method stub
-			
-		}
-
-
-
-		@Override
-		public String toString() {
-			return "Bike []";
-		}
-
-		 @Override
-		    public void displayVehicle() {
-		        System.out.println("Bike: " + vehicleId + " | " + brand + " | Rs." + pricePerDay);
-		    }
-		}
-	
- 
-
+	@Override
+	public void returnVehicle() {
+		// TODO Auto-generated method stub
+		
+	}
+}

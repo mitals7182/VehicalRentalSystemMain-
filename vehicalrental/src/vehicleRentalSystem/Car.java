@@ -1,45 +1,51 @@
 package vehicleRentalSystem;
 
 
-public abstract  class Car extends Vehicle {
-	
+public class Car extends Vehicle {
 
-		private String brand;
-		private String pricePerDay;
+    public Car(String vehicleId, String brand, double dailyRate) {
+        super(vehicleId, brand, dailyRate);
+    }
 
-		public Car(String vehicleId2, String name2, double dailyRate2) {
-		super(vehicleId2, name2, dailyRate2);
-		// TODO Auto-generated constructor stub
+    @Override
+    public double calculateRentalCost(int days) {
+        return getDailyRate() * days;
+    }
+
+    @Override
+    public void displayVehicle() {
+        System.out.println(
+            "Car: " + getVehicleId() + 
+            " | " + getName() + 
+            " | Rs." + getDailyRate()
+        );
+    }
+
+	@Override
+	public void rent(int days) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void returnvehicle() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void showRecord() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void returnVehicle() {
+		// TODO Auto-generated method stub
+		
 	}
 
 
-
-		@Override
-		public double calculateRentalCost(int days) {
-			// TODO Auto-generated method stub
-			return getDailyRate() * days ; 
-		}
-		@Override
-		public void rent(int days) {
-			// TODO Auto-generated method stub
-			
-		}
-
-
-
-		@Override
-		public void returnVehicle() {
-			// TODO Auto-generated method stub
-			
-		}
-
-		 @Override
-		    public void displayVehicle() {
-		        System.out.println("Car: " + vehicleId + " | " + brand + " | Rs." + pricePerDay);
-		    }
-		}
-	
-
-	
-
+		
+	}
 

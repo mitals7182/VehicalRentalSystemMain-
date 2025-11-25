@@ -1,41 +1,41 @@
 package vehicleRentalSystem;
+public class Truck extends Vehicle {
 
+    public Truck(String vehicleId, String brand, double dailyRate) {
+        super(vehicleId, brand, dailyRate);
+    }
 
+    @Override
+    public double calculateRentalCost(int days) {
+        return getDailyRate() * days;
+    }
 
-public abstract  class Truck extends Vehicle {
-	
+    @Override
+    public void displayVehicle() {
+        System.out.println(
+            "Truck: " + getVehicleId() + 
+            " | " + getName() + 
+            " | Rs." + getDailyRate()
+        );
+    }
 
-		private String brand;
-		private String pricePerDay;
-
-		public Truck(String vehicleId, String name, double dailyRate) {
-			super(vehicleId, name, dailyRate);
-		}
-
-
-
+	@Override
+	public void returnvehicle() {
+		// TODO Auto-generated method stub
 		
-		public double calculateRentalCost(int days) {
-			// TODO Auto-generated method stub
-			return getDailyRate() * days ; 
-		}
-		@Override
-		public void rent(int days) {
-			// TODO Auto-generated method stub
-			
-		}
+	}
 
+	@Override
+	public void showRecord() {
+		// TODO Auto-generated method stub
+		
+	}
 
+	@Override
+	public void returnVehicle() {
+		// TODO Auto-generated method stub
+		
+	}
+}
 
-		@Override
-		public void returnVehicle() {
-			// TODO Auto-generated method stub
-			
-		}
-
-		 @Override
-		    public void displayVehicle() {
-		        System.out.println("Truck: " + vehicleId + " | " + brand + " | Rs." + pricePerDay);
-		    }
-		}
 	
